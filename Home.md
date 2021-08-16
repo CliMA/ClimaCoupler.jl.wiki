@@ -1,3 +1,3 @@
 Welcome to the CouplerMachine wiki!
 
-[Coupler Design Doc](https://docs.google.com/document/d/1Cf2pEJ1EUNZMbdn-5XUcG1TGsvUKddPsfSXy995hAD4/edit?usp=sharing)
+The CliMACoupler is designed primarily to support communication between different model components of the CliMA ESM. However, the design is such that any Julia-based models should be feasible to couple assuming that they are physically compatible.
