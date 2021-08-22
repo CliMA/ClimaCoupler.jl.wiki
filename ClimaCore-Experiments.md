@@ -8,7 +8,8 @@
 ## Model 1: Diffusive Column
 The heat diffusion equation is 
 
-![formula](https://render.githubusercontent.com/render/math?math=\color{lightgray}\partial_t%20T=\nabla\mu\nabla%20T)
+![f1]
+[f1]: https://render.githubusercontent.com/render/math?math=\color{lightgray}\partial_t%20T=\nabla\mu\nabla%20T
 
 $$
 \partial_t T = \nabla \mu \nabla T
