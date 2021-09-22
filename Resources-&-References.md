@@ -11,3 +11,4 @@
 - [CANGA](https://www.canga-scidac.org)
 - [FMS](https://www.gfdl.noaa.gov/fms/)
 - [FLUME](https://www.yumpu.com/en/document/read/39176831/model-coupling-review-met-office)
+- [GeoFramework](https://authors.library.caltech.edu/3961/1/TANggg06.pdf)
