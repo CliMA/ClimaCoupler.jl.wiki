@@ -26,7 +26,6 @@ We find that at a spatial resolution of h_elem=6, monotone and non-monotone rema
 #### Remapping using GenerateTransposeMap with h_elem = 4: monotone (left) vs non-monotone (right)
 <p float="left">
   <img src="https://user-images.githubusercontent.com/51397186/193117606-fae01547-5ec4-4681-afaa-ce195e4a721e.png" width="400" />
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <img src="https://user-images.githubusercontent.com/51397186/193349923-d4f7655f-073b-4d02-bdb8-f7cbe6279490.png" width="400" /> 
 </p>
 
@@ -35,7 +34,6 @@ We find that at a spatial resolution of h_elem=6, monotone and non-monotone rema
 #### Remapping using GenerateTransposeMap with h_elem = 6: monotone (left) vs non-monotone (right)
 <p float="left">
   <img src="https://user-images.githubusercontent.com/51397186/193349979-7868096a-b65a-4c20-911b-d89d9b156831.png" width="400" />
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <img src="https://user-images.githubusercontent.com/51397186/193349994-770f6dd4-46ab-41f4-baa2-4a715e1c3dc3.png" width="400" /> 
 </p>
 
@@ -44,7 +42,6 @@ We find that at a spatial resolution of h_elem=6, monotone and non-monotone rema
 #### Remapping using GenerateOfflineMap with h_elem = 4: monotone (left) vs non-monotone (right)
 <p float="left">
   <img src="https://user-images.githubusercontent.com/51397186/193350060-18b29857-9791-4592-856a-f5752e65924c.png" width="400" />
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <img src="https://user-images.githubusercontent.com/51397186/193350077-8d3e169d-fcc3-4a29-8540-36c54adac2da.png" width="400" /> 
 </p>
 
@@ -53,6 +50,5 @@ We find that at a spatial resolution of h_elem=6, monotone and non-monotone rema
 #### Remapping using GenerateOfflineMap with h_elem = 6: monotone (left) vs non-monotone (right)
 <p float="left">
   <img src="https://user-images.githubusercontent.com/51397186/193350101-548f8cb2-0184-4f50-9c89-5207a85ce12f.png" width="400" />
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <img src="https://user-images.githubusercontent.com/51397186/193350136-5a5ab0a6-c3c5-411e-98d6-95cf95951560.png" width="400" /> 
 </p>
