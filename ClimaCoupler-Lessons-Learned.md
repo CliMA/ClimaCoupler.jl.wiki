@@ -26,18 +26,21 @@ We find that at a spatial resolution of h_elem=6, monotone and non-monotone rema
 #### Remapping using GenerateTransposeMap with h_elem = 4: monotone (left) vs non-monotone (right)
 <p float="left">
   <img src="https://user-images.githubusercontent.com/51397186/193117606-fae01547-5ec4-4681-afaa-ce195e4a721e.png" width="400" />
-  <img src="https://user-images.githubusercontent.com/51397186/193349923-d4f7655f-073b-4d02-bdb8-f7cbe6279490.png" width="400" /> 
+  <img src="https://user-images.githubusercontent.com/51397186/193649965-112946cc-a42c-4f51-b44c-0332ad696eac.png" width="400" /> 
 </p>
 
+
 <br></br>
+
 
 #### Remapping using GenerateTransposeMap with h_elem = 6: monotone (left) vs non-monotone (right)
 <p float="left">
   <img src="https://user-images.githubusercontent.com/51397186/193349979-7868096a-b65a-4c20-911b-d89d9b156831.png" width="400" />
-  <img src="https://user-images.githubusercontent.com/51397186/193349994-770f6dd4-46ab-41f4-baa2-4a715e1c3dc3.png" width="400" /> 
+  <img src="https://user-images.githubusercontent.com/51397186/193650144-23487558-4743-4283-a4e1-9312fd9f2cac.png" width="400" /> 
 </p>
 
 <br></br>
+
 
 #### Remapping using GenerateOfflineMap with h_elem = 4: monotone (left) vs non-monotone (right)
 <p float="left">
