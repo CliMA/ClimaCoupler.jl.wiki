@@ -58,4 +58,4 @@ We find that at a spatial resolution of `h_elem=6`, monotone and non-monotone re
 
 Note that while it may appear that the monotone plots contain negative values, this is merely a consequence of the plotting method used. The values for these plots are contained in [0, 1].
 
-Also note that these boundary conditions cause numerical instability when used in an atmospheric simulation with `h_elem=4` and `n_poly=3`, whether monotonous or not. The same resolution for the aquaplanet setup is stable. 
+Also note that these boundary conditions cause numerical instability when used in an atmospheric simulation with `h_elem=4` and `n_poly=3` (=polynomial degree = number of GLL nodes - 1), whether monotonous or not. The same resolution for the aquaplanet setup is stable. 
