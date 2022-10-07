@@ -23,7 +23,6 @@ We find that at a spatial resolution of `h_elem=6`, monotone and non-monotone re
 * `GenerateOfflineMap` is the currently used method to create remappings in `ClimaCoupler`, and performs about as well as `GenerateTransposeMap`. In addition, it is easier to use as it doesn’t require a previous mapping, so we will continue to use it moving forward.
 
 ### Relevant Plots
-\*Note that while it may appear that the monotone plots contain negative values, this is merely a consequence of the plotting method used. The values for these plots are contained in [0, 1].
 #### Remapping using `GenerateTransposeMap` with h_elem = 4: monotone (left) vs non-monotone (right)
 <p float="left">
   <img src="https://user-images.githubusercontent.com/51397186/193117606-fae01547-5ec4-4681-afaa-ce195e4a721e.png" width="400" />
@@ -57,5 +56,6 @@ We find that at a spatial resolution of `h_elem=6`, monotone and non-monotone re
   <img src="https://user-images.githubusercontent.com/51397186/193350136-5a5ab0a6-c3c5-411e-98d6-95cf95951560.png" width="400" /> 
 </p>
 
+Note that while it may appear that the monotone plots contain negative values, this is merely a consequence of the plotting method used. The values for these plots are contained in [0, 1].
 
-Note that these boundary conditions (whether monotonous or not) cause numerical instability when used in an atmospheric simulation with `h_elem=4` and `n_poly=3`, whether monotonous or not. The same resolution for the aquaplanet setup is stable. 
+Also note that these boundary conditions cause numerical instability when used in an atmospheric simulation with `h_elem=4` and `n_poly=3`, whether monotonous or not. The same resolution for the aquaplanet setup is stable. 
