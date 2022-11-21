@@ -1,3 +1,41 @@
+# Running MPI on the cluster
+
+## Example commands to run
+This example will run the tests in `ClimaCoupler.jl/mpi_tests/run_mpi_tests.jl` using MPI with up to 3 nodes. To run other tests, navigate to the desired directory and change the `include` command accordingly.
+
+<pre><code>ssh hpc
+srun -n 3 -t 01:00:00 --pty bash # request 3 processors for 1 hour
+
+cd ClimaCoupler.jl/test # navigate to correct test directory
+module purge
+module load julia/1.8.1 openmpi/4.1.1 hdf5/1.12.1-ompi411
+
+export CLIMACORE_DISTRIBUTED="MPI"
+export JULIA_MPI_BINARY="system"
+export JULIA_HDF5_PATH=""
+
+julia --project -e 'using Pkg; Pkg.instantiate(); Pkg.build()'
+julia --project -e 'using Pkg; Pkg.build("MPI"); Pkg.build("HDF5")'
+julia --project -e 'include("mpi_tests/run_mpi_tests.jl")'
+</code></pre>
+
+Note: The cluster can be unreliable when running with MPI, so these commands may raise an error. If that occurs, try again in a new session after a few hours.
+
+## Communications contexts
+* We commonly use `ClimaCommsMPI.MPICommsContext` as the communications context when running code with MPI.
+  * `ClimaComms.SingletonCommsContext` is a useful alternative when calling functions that require a context but without actually enabling MPI.
+* Make sure that the communications context being used for MPI is both instantiated and initialized before its first use.
+* If using a `ClimaCore` topology/space, make sure it is initialized using the corresponding MPI communications context.
+
+## Other notes
+* A helpful setup is a test file which contains tests that use MPI (e.g. `ClimaCoupler.jl/test/mpi_tests/regridder_mpi_tests.jl`, and a file (e.g. `ClimaCoupler.jl/test/mpi_tests/run_mpi_tests.jl`), which runs the test files with the MPI setup
+* MPI can be unreliable on Windows, so we generally do not run it on that OS.
+
+## Resources
+[Getting started with MPI](https://gitlab.nps.edu/ma4261_20_21_WIN/website/-/tree/MPI/MPI/00_getting_started)
+
+
+
 # Remapping Approach
 
 ## Background
@@ -58,4 +96,4 @@ We find that at a spatial resolution of `h_elem=6`, monotone and non-monotone re
 
 Note that while it may appear that the monotone plots contain negative values, this is merely a consequence of the plotting method used. The values for these plots are contained in [0, 1].
 
-Also note that these boundary conditions cause numerical instability when used in an atmospheric simulation with `h_elem=4` and `n_poly=3` (=polynomial degree = number of GLL nodes - 1), whether monotonous or not. The same resolution for the aquaplanet setup is stable. 
+Also note that these boundary conditions cause numerical instability when used in an atmospheric simulation with `h_elem=4` and `n_poly=3` (=polynomial degree = number of GLL nodes - 1), whether monotonous or not. The same resolution for the aquaplanet setup is stable.
