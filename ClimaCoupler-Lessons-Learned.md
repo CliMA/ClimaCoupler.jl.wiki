@@ -19,12 +19,14 @@ julia --project -e 'using Pkg; Pkg.build("MPI"); Pkg.build("HDF5")'
 julia --project -e 'include("mpi_tests/run_mpi_tests.jl")'
 </code></pre>
 
-Note: The cluster can be unreliable when running with MPI, so these commands may raise an error. If that occurs, try again in a new session after a few hours.
+For debugging it may be useful to run the `MPI.mpiexec` in  command from the REPL. In that case, make sure you set up your environment and builds as above before entering Julia. 
+
+Note that the cluster can be unreliable when running with MPI, so these commands may raise an error. If that occurs, exit and try again to log in in a different node.
 
 ## Communications contexts
-* We commonly use `ClimaCommsMPI.MPICommsContext` as the communications context when running code with MPI.
-  * `ClimaComms.SingletonCommsContext` is a useful alternative when calling functions that require a context but without actually enabling MPI.
-* Make sure that the communications context being used for MPI is both instantiated and initialized before its first use.
+* Our MPI packages,`` contains convenience functions that wrap around the `MPI.jl` backend, so `ClimaCommsMPI.MPICommsContext` wraps `MPI.COMM_WORLD`, which is a communicator object that describes partitioning into multiple MPI processes.
+* `ClimaComms.SingletonCommsContext` is a dummy object of type `AbstractCommsContext` used for non-distributed runs. This enables us to write more generic functions that dispatch on the type of the communicator, with the high-level code being unaffected.  
+* Make sure that the communications context being used for MPI is both instantiated (`comms_ctx = ClimaCommsMPI.MPICommsContext()`) and initialized `pid, nprocs = ClimaComms.init(comms_ctx)`, with `pid` denoting the current process ID, and `nproc` the total number of processes) before its first use.
 * If using a `ClimaCore` topology/space, make sure it is initialized using the corresponding MPI communications context.
 
 ## Other notes
