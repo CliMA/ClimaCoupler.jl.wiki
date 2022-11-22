@@ -19,24 +19,22 @@ julia --project -e 'using Pkg; Pkg.build("MPI"); Pkg.build("HDF5")'
 julia --project -e 'include("mpi_tests/run_mpi_tests.jl")'
 </code></pre>
 
-For debugging it may be useful to run the `MPI.mpiexec` in  command from the REPL. In that case, make sure you set up your environment and builds as above before entering Julia. 
+For debugging it may be useful to run the `MPI.mpiexec` command in the REPL. In that case, make sure you set up your environment and builds as above before entering Julia. 
 
-Note that the cluster can be unreliable when running with MPI, so these commands may raise an error. If that occurs, exit and try again to log in in a different node.
+Note that the cluster can be unreliable when running with MPI, so these commands may raise an error. If that occurs, exit and try again to log in onto a different node.
 
 ## Communications contexts
-* Our MPI packages,`` contains convenience functions that wrap around the `MPI.jl` backend, so `ClimaCommsMPI.MPICommsContext` wraps `MPI.COMM_WORLD`, which is a communicator object that describes partitioning into multiple MPI processes.
-* `ClimaComms.SingletonCommsContext` is a dummy object of type `AbstractCommsContext` used for non-distributed runs. This enables us to write more generic functions that dispatch on the type of the communicator, with the high-level code being unaffected.  
+* Our MPI package,[ClimaComms.jl](https://github.com/CliMA/ClimaComms.jl), contains convenience functions that utilize the `MPI.jl` backend, so `ClimaCommsMPI.MPICommsContext` wraps `MPI.COMM_WORLD`, which is a communicator object that describes partitioning into multiple MPI processes.
+* `ClimaComms.SingletonCommsContext` is a dummy object of type `AbstractCommsContext` used for non-distributed runs. This enables us to write more generic functions that dispatch on the type of the communicator, with the high-level code remaining unaffected.  
 * Make sure that the communications context being used for MPI is both instantiated (`comms_ctx = ClimaCommsMPI.MPICommsContext()`) and initialized `pid, nprocs = ClimaComms.init(comms_ctx)`, with `pid` denoting the current process ID, and `nproc` the total number of processes) before its first use.
 * If using a `ClimaCore` topology/space, make sure it is initialized using the corresponding MPI communications context.
 
 ## Other notes
 * A helpful setup is a test file which contains tests that use MPI (e.g. `ClimaCoupler.jl/test/mpi_tests/regridder_mpi_tests.jl`, and a file (e.g. `ClimaCoupler.jl/test/mpi_tests/run_mpi_tests.jl`), which runs the test files with the MPI setup
-* MPI can be unreliable on Windows, so we generally do not run it on that OS.
+* MPI can be unreliable on Windows, so we generally do not run it on that OS. This and the fact that GH Actions only allows a limited number of processes are the reasons why we run our MPI unit tests only on Buildkite. 
 
 ## Resources
 [Getting started with MPI](https://gitlab.nps.edu/ma4261_20_21_WIN/website/-/tree/MPI/MPI/00_getting_started)
-
-
 
 # Remapping Approach
 
