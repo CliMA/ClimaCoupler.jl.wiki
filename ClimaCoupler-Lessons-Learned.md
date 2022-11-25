@@ -1,3 +1,28 @@
+# Working with external data files
+- We use Clima’s CaltechBox to store external files, namely in `ClimaCoupler/data`
+- To download a file, grab a link by clicking on `Share`. Be sure to grab the Direct Link (with the file extension) by clicking on `Link Settings`. If you use the default link, your file may not be readable. 
+- For example, to download file `https://caltech.box.com/s/123.hdf5` from Julia you can use two approaches:
+  - 1. use `Downloads.download(“https://caltech.box.com/s/123.hdf5”, “your_file_name.hdf5”)`
+  - 2. use `Artifacts.jl` which we use for more formal file tracking and for more complex containers (e.g., tarballs):
+```
+function your_dataset_path()
+    _dataset = AW.ArtifactWrapper(
+        @__DIR__,
+        "123",
+        AW.ArtifactFile[AW.ArtifactFile(
+            url = "Downloads.download(“https://caltech.box.com/s/123.hdf5",
+            filename = "your_file_name.hdf5",
+        ),],
+    )
+    return AW.get_data_folder(_dataset)
+end
+sst_data = joinpath(your_dataset_path(), "your_file_name.hdf5")
+```
+
+- Reading files
+    - NetCDF: use NCDatasets.NCDataset(“your_file_name.nc”)
+    - Hdf5: use ClimaCore.InputOutput.HDF5Reader("your_file_name.hdf5")
+
 # Running MPI on the cluster
 
 ## Example commands to run
