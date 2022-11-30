@@ -26,7 +26,7 @@ sst_data = joinpath(your_dataset_path(), "your_file_name.hdf5")
 # Running MPI on the cluster
 
 ## Example commands to run
-This example will run the tests in `ClimaCoupler.jl/mpi_tests/run_mpi_tests.jl` using MPI with up to 3 nodes. To run other tests, navigate to the desired directory and change the `include` command accordingly.
+This example will run the tests in [`ClimaCoupler.jl/test/mpi_tests/run_mpi_tests.jl`](https://github.com/CliMA/ClimaCoupler.jl/blob/main/test/mpi_tests/run_mpi_tests.jl) using MPI with up to 3 nodes. To run other tests, navigate to the desired directory and change the `include` command accordingly.
 
 <pre><code>ssh hpc
 srun -n 3 -t 01:00:00 --pty bash # request 3 processors for 1 hour
@@ -49,7 +49,7 @@ For debugging it may be useful to run the `MPI.mpiexec` command in the REPL. In 
 Note that the cluster can be unreliable when running with MPI, so these commands may raise an error. If that occurs, exit and try again to log in onto a different node.
 
 ## Communications contexts
-* Our MPI package,[ClimaComms.jl](https://github.com/CliMA/ClimaComms.jl), contains convenience functions that utilize the `MPI.jl` backend, so `ClimaCommsMPI.MPICommsContext` wraps `MPI.COMM_WORLD`, which is a communicator object that describes partitioning into multiple MPI processes.
+* Our MPI package, [ClimaComms.jl](https://github.com/CliMA/ClimaComms.jl), contains convenience functions that utilize the `MPI.jl` backend, so `ClimaCommsMPI.MPICommsContext` wraps `MPI.COMM_WORLD`, which is a communicator object that describes partitioning into multiple MPI processes.
 * `ClimaComms.SingletonCommsContext` is a dummy object of type `AbstractCommsContext` used for non-distributed runs. This enables us to write more generic functions that dispatch on the type of the communicator, with the high-level code remaining unaffected.  
 * Make sure that the communications context being used for MPI is both instantiated (`comms_ctx = ClimaCommsMPI.MPICommsContext()`) and initialized (`pid, nprocs = ClimaComms.init(comms_ctx)`, with `pid` denoting the current process ID, and `nproc` the total number of processes) before its first use.
 * If using a `ClimaCore` topology/space, make sure to use one which allows distributed computing, and initialize it using the corresponding MPI communications context (`topology = Topologies.DistributedTopology2D(comms_ctx, mesh, Topologies.spacefillingcurve(mesh))`).
