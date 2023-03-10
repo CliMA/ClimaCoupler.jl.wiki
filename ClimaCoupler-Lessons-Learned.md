@@ -26,9 +26,9 @@ sst_data = joinpath(your_dataset_path(), "your_file_name.hdf5")
 # Running MPI on the cluster
 
 ## Example commands to run
-This example will run the tests in [`ClimaCoupler.jl/test/mpi_tests/run_mpi_tests.jl`](https://github.com/CliMA/ClimaCoupler.jl/blob/main/test/mpi_tests/run_mpi_tests.jl) using MPI with up to 3 nodes. To run other tests, navigate to the desired directory and change the `include` command accordingly.
+This example will run the tests in [`ClimaCoupler.jl/test/mpi_tests/run_mpi_tests.jl`](https://github.com/CliMA/ClimaCoupler.jl/blob/main/test/mpi_tests/run_mpi_tests.jl) using MPI with up to 3 nodes. To run other tests, navigate to the desired directory and change the `include` command accordingly. These commands should be run from the HPC.
 
-<pre><code>ssh hpc
+<pre><code>
 srun -n 3 -t 01:00:00 --pty bash # request 3 processors for 1 hour
 
 cd ClimaCoupler.jl/test # navigate to correct test directory
@@ -37,12 +37,14 @@ module load julia/1.8.1 openmpi/4.1.1 hdf5/1.12.1-ompi411
 
 export CLIMACORE_DISTRIBUTED="MPI"
 export JULIA_MPI_BINARY="system"
-export JULIA_HDF5_PATH=""
 
 julia --project -e 'using Pkg; Pkg.instantiate(); Pkg.build()'
 julia --project -e 'using Pkg; Pkg.build("MPI"); Pkg.build("HDF5")'
+julia --project -e 'using MPIPreferences; MPIPreferences.use_system_binary()'
 julia --project -e 'include("mpi_tests/run_mpi_tests.jl")'
 </code></pre>
+
+Alternatively, this set of commands can be run using `sbatch` instead of `srun` by adding all lines after the `srun` line to a bash script, e.g. `script.sh`, then running `sbatch -n 3 -t 01:00:00 script.sh`.
 
 For debugging it may be useful to run the `MPI.mpiexec` command in the REPL. In that case, make sure you set up your environment and builds as above before entering Julia. 
 
