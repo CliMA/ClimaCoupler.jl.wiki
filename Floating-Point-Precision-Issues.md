@@ -1,8 +1,12 @@
 We aim to use Float64 and Flat32 precision in CliMA's ESM. Here is a summary of some challenges / things to be aware of: 
 
-## Basics 
-- Float32: a [32-bit float](http://en.wikipedia.org/wiki/Single_precision_floating-point_format) can represent up to 7 decimal numbers
-- Float64: 
+## Basics (IEEE 754 standard)
+- Float32 (single precision): a [32-bit float](http://en.wikipedia.org/wiki/Single_precision_floating-point_format) can represent up to 7 decimal numbers 
+  - 1 sign bit, 8 exponent bits, 23 mantissa/fraction bits]
+$$
+(-1)^{sign} \times M \times 2^{e-bias}
+$$
+- Float64 (double precision):  
 
 ## eps() in Julia
 ```
