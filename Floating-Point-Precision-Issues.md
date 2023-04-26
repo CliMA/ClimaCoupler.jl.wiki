@@ -21,6 +21,9 @@ julia> eps(one(Float32))
 1.1920929f-7
 ```
 
+## Order of operations matters
+https://github.com/CliMA/ClimaCoupler.jl/issues/271
+
 Refs
 - see [Julia docs](https://docs.julialang.org/en/v1/manual/integers-and-floating-point-numbers/#Machine-epsilon) for more info on this property of `eps()` 
 - mixed precision: https://blogs.nvidia.com/blog/2019/11/15/whats-the-difference-between-single-double-multi-and-mixed-precision-computing/
