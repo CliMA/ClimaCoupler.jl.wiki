@@ -1,1 +1,2 @@
 - all vertical fluxes: upward positive
+- mask: contains only 0s and 1s
