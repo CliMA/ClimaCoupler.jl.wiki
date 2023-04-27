@@ -1,2 +1,2 @@
 - all vertical fluxes: upward positive
-- mask: contains only 0s and 1s
+- mask: contains only 0s and 1s; otherwise refer to as area fraction
