@@ -2,4 +2,5 @@
 - mask: contains only 0s and 1s; otherwise refer to as area fraction
 - bang `functions!`: = first argument is the one being modified. 
 - `get_...` = no allocations
+- `src/` functions have no dependency on component model data structure (e.g., `integrator.u.c.u`)
 - docs: show internal functions? 
