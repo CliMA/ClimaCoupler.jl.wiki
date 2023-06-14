@@ -4,5 +4,5 @@
 - `get_...` = no allocations
 - `src/` functions have no dependency on component model data structure (e.g., `integrator.u.c.u`)
 - variables in functions - shall we create pointers at the beginning and then be less verbose in the function operations? 
-- decide on what nomenclature and units do we want to support in the coupler, and list here
+- decide on what nomenclature and units we want to support for the coupler fields, and list them here
 - docs: show internal functions? 
