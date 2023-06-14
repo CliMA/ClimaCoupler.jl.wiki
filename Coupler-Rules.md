@@ -1,2 +1,5 @@
 - all vertical fluxes: upward positive
 - mask: contains only 0s and 1s; otherwise refer to as area fraction
+- bang `functions!`: = first argument is the one being modified. 
+- `get_...` = no allocations
+- docs: show internal functions? 
