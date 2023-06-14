@@ -3,4 +3,5 @@
 - bang `functions!`: = first argument is the one being modified. 
 - `get_...` = no allocations
 - `src/` functions have no dependency on component model data structure (e.g., `integrator.u.c.u`)
+- variables in functions - shall we create pointers at the beginning and then be less verbose in the function operations? 
 - docs: show internal functions? 
