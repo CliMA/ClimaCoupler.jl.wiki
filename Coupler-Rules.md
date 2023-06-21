@@ -6,3 +6,4 @@
 - variables in functions - shall we create pointers at the beginning and then be less verbose in the function operations? 
 - decide on what nomenclature and units we want to support for the coupler fields, and list them here
 - docs: show internal functions? 
+- we shouldn't use magic numbers - e.g. `1309` [here](https://github.com/CliMA/ClimaCoupler.jl/blob/main/test/bcreader_tests.jl#L153)
