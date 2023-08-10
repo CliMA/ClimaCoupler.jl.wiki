@@ -24,6 +24,10 @@ julia> eps(one(Float32))
 ## Order of operations matters
 https://github.com/CliMA/ClimaCoupler.jl/issues/271
 
+## ClimaTimeSteppers
+- (discovered using the dss! callback)
+- setting all time to Float32, but `integrator.t` gets converted somewhere to Float64 during step!. Needs more investigation.
+
 Refs
 - see [Julia docs](https://docs.julialang.org/en/v1/manual/integers-and-floating-point-numbers/#Machine-epsilon) for more info on this property of `eps()` 
 - mixed precision: https://blogs.nvidia.com/blog/2019/11/15/whats-the-difference-between-single-double-multi-and-mixed-precision-computing/
