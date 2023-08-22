@@ -26,7 +26,7 @@ https://github.com/CliMA/ClimaCoupler.jl/issues/271
 
 ## ClimaTimeSteppers
 - (discovered using the dss! callback)
-- setting all time to Float32, but `integrator.t` gets converted somewhere to Float64 during step!. Needs more investigation.
+- setting all time to Float32, but `integrator.t` gets converted somewhere to Float64 during step!. For now, `t` always needs to be stored as a `Float64` because `Float32` does not have enough bits to accurately track time without roundoff error.
 
 Refs
 - see [Julia docs](https://docs.julialang.org/en/v1/manual/integers-and-floating-point-numbers/#Machine-epsilon) for more info on this property of `eps()` 
