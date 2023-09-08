@@ -124,3 +124,13 @@ We find that at a spatial resolution of `h_elem=6`, monotone and non-monotone re
 Note that while it may appear that the monotone plots contain negative values, this is merely a consequence of the plotting method used. The values for these plots are contained in [0, 1].
 
 Also note that these boundary conditions cause numerical instability when used in an atmospheric simulation with `h_elem=4` and `n_poly=3` (=polynomial degree = number of GLL nodes - 1), whether monotonous or not. The same resolution for the aquaplanet setup is stable.
+
+# Direct stiffness summation
+- dss needs to be applied to all variables that are being calculated as part of the step! and passed to other models. For example here is is tropical ice growth vs not, due to `q_sfc` not being dss'd:
+![Screen Shot 2023-09-08 at 1 57 28 PM](https://github.com/CliMA/ClimaCoupler.jl/assets/38083334/adcefa2d-0c48-4fda-8e96-8196f73ed13b)
+
+ 
+![Screen Shot 2023-09-08 at 1 44 14 PM](https://github.com/CliMA/ClimaCoupler.jl/assets/38083334/05d5c50f-2080-4531-9185-62402cd494e0)
+
+
+
