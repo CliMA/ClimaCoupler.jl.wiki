@@ -132,3 +132,4 @@ Also note that these boundary conditions cause numerical instability when used i
   <img src="https://github.com/CliMA/ClimaCoupler.jl/assets/38083334/2b6202e5-1b5b-47b7-a5ac-91464946ce1a.png" width="400" /> 
 </p>
 
+
