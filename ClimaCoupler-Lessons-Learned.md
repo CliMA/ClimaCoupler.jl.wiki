@@ -128,7 +128,7 @@ Also note that these boundary conditions cause numerical instability when used i
 # Direct stiffness summation
 - dss needs to be applied to all variables that are being calculated as part of the step! and passed to other models. For example here is is tropical ice growth vs not, due to `q_sfc` not being dss'd:
 <p float="left">
-  <img src="https://github.com/CliMA/ClimaCoupler.jl/assets/38083334/adcefa2d-0c48-4fda-8e96-8196f73ed13b" width="400" />
+  <img src="https://github.com/CliMA/ClimaCoupler.jl/assets/38083334/adcefa2d-0c48-4fda-8e96-8196f73ed13b.png" width="400" />
   <img src="https://github.com/CliMA/ClimaCoupler.jl/assets/38083334/05d5c50f-2080-4531-9185-62402cd494e0.png" width="400" /> 
 </p>
 
