@@ -129,7 +129,6 @@ Also note that these boundary conditions cause numerical instability when used i
 - dss needs to be applied to all variables that are being calculated as part of the step! and passed to other models. For example here is is tropical ice growth vs not, due to `q_sfc` not being dss'd:
 <p float="left">
   <img src="https://github.com/CliMA/ClimaCoupler.jl/assets/38083334/adcefa2d-0c48-4fda-8e96-8196f73ed13b.png" width="400" />
-  <img src="https://github.com/CliMA/ClimaCoupler.jl/assets/38083334/05d5c50f-2080-4531-9185-62402cd494e0.png" width="400" /> 
+  <img src="https://github.com/CliMA/ClimaCoupler.jl/assets/38083334/2b6202e5-1b5b-47b7-a5ac-91464946ce1a.png" width="400" /> 
 </p>
-
 
