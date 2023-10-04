@@ -132,4 +132,8 @@ Also note that these boundary conditions cause numerical instability when used i
   <img src="https://github.com/CliMA/ClimaCoupler.jl/assets/38083334/2b6202e5-1b5b-47b7-a5ac-91464946ce1a.png" width="400" /> 
 </p>
 
+# SLURM ntask and mem scheduling
+- using either just `slurm_ntasks`, or `slurm_ntasks_per_node` + `slurm_nodes` (see[the docs](https://slurm.schedmd.com/sbatch.html))
+- global `slurm_mem` clashes with `slurm_mem_per_cpu` ([issue highlighted here](https://github.com/CliMA/slurm-buildkite/issues/47))
+
 
