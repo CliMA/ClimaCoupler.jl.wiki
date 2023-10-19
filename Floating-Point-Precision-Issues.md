@@ -1,4 +1,4 @@
-We aim to use Float64 and Flat32 precision in CliMA's ESM. Here is a summary of some challenges / things to be aware of: 
+We aim to use Float64 and Float32 precision in CliMA's ESM. Here is a summary of some challenges / things to be aware of: 
 
 ## Basics (IEEE 754 standard)
 1. Float32 (single precision): a [32-bit float](http://en.wikipedia.org/wiki/Single_precision_floating-point_format) can represent up to 7 decimal numbers (log10(2^24))
