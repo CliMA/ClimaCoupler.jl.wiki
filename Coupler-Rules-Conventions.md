@@ -10,7 +10,7 @@
 
 
 ## Package import convention
-- if using a Clima package that we commonly use, use `import PackageName as PN` (e.g. ClimaAtmos -> CA, SurfaceFluxes -> SF)
+- if using a Clima package that we commonly use, use `import PackageName as PN` (e.g. ClimaAtmos -> CA, SurfaceFluxes -> SF; see package shorthands below)
 - if using an external package, use `import PackageName` (e.g. for Dates or JLD2)
 - if using a module within ClimaCoupler, use `import ClimaCoupler: Module1, Module2, ...`, and qualify functions/structs within the code using `Module1.___`, `Module2.___`, etc
 - maintain flexibility within this approach, especially to prevent the need to qualify e.g. macros or symbols we use from other packages
