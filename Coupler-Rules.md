@@ -1,9 +1,0 @@
-- all vertical fluxes: upward positive
-- mask: contains only 0s and 1s; otherwise refer to as area fraction
-- bang `functions!`: = first argument is the one being modified. 
-- `get_...` = no allocations
-- `src/` functions have no dependency on component model data structure (e.g., `integrator.u.c.u`)
-- variables in functions - shall we create pointers at the beginning and then be less verbose in the function operations? 
-- decide on what nomenclature and units we want to support for the coupler fields, and list them here
-- docs: show internal functions? 
-- we shouldn't use magic numbers - e.g. `1309` [here](https://github.com/CliMA/ClimaCoupler.jl/blob/main/test/bcreader_tests.jl#L153)
