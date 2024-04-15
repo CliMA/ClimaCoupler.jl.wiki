@@ -1,3 +1,8 @@
+# Running interactively on the new partition of Caltech's HPC
+- set `export CLIMACOMMS_CONTEXT=SINGLETON` (avoids the `PMI2_Init` error)
+- get an interactive session on a compute node: `srun --pty -t hh:mm:ss -n tasks -N nodes /bin/bash -l`
+- for more SLURM commands see https://www.hpc.caltech.edu/documentation/slurm-commands
+
 # Working with external data files
 - We use Clima’s CaltechBox to store external files, namely in `ClimaCoupler/data`
 - To download a file, grab a link by clicking on `Share`. Be sure to grab the Direct Link (with the file extension) by clicking on `Link Settings`. If you use the default link, your file may not be readable. 
